@@ -7,6 +7,7 @@ import (
 	"context"
 	"encoding/base64"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"net/http"
 	"sort"
@@ -54,6 +55,12 @@ const (
 	// dataForSEOOK is the vendor's own success code, which it returns inside
 	// a 200 response. An HTTP 200 here does not mean the task succeeded.
 	dataForSEOOK = 20000
+
+	// dataForSEOAttempts bounds how many times one prompt is sent when the
+	// vendor reports a temporary fault inside a 200. The runner records a
+	// failure once and does not retry, so without this a fault that clears
+	// in seconds becomes a missing answer for the whole run.
+	dataForSEOAttempts = 3
 )
 
 type dataForSEOProvider struct {
@@ -62,6 +69,9 @@ type dataForSEOProvider struct {
 	aiMode   string
 	userInfo string
 	client   *http.Client
+	// retryDelay is the wait before the second attempt; each later attempt
+	// waits one step longer. Tests set it to zero.
+	retryDelay time.Duration
 }
 
 // NewDataForSEO builds the provider from a login and a password, which is the
@@ -77,7 +87,8 @@ func NewDataForSEO(login, password string) (Provider, error) {
 		aiMode:   dataForSEOAIModeEndpoint,
 		userInfo: dataForSEOUserEndpoint,
 		// A live SERP call fetches a real results page, so it is slow.
-		client: &http.Client{Timeout: 3 * time.Minute},
+		client:     &http.Client{Timeout: 3 * time.Minute},
+		retryDelay: 2 * time.Second,
 	}, nil
 }
 
@@ -102,19 +113,21 @@ type dataForSEOTask struct {
 }
 
 type dataForSEOEnvelope struct {
+	StatusCode    int                    `json:"status_code"`
+	StatusMessage string                 `json:"status_message"`
+	Tasks         []dataForSEOTaskResult `json:"tasks"`
+}
+
+type dataForSEOTaskResult struct {
 	StatusCode    int    `json:"status_code"`
 	StatusMessage string `json:"status_message"`
-	Tasks         []struct {
-		StatusCode    int    `json:"status_code"`
-		StatusMessage string `json:"status_message"`
-		Result        []struct {
-			// Items stays raw because a results page mixes shapes: a
-			// related_searches item carries items as a list of strings while
-			// an ai_overview carries objects. Decoding every item into one
-			// struct fails on the first page that has both.
-			Items []json.RawMessage `json:"items"`
-		} `json:"result"`
-	} `json:"tasks"`
+	Result        []struct {
+		// Items stays raw because a results page mixes shapes: a
+		// related_searches item carries items as a list of strings while
+		// an ai_overview carries objects. Decoding every item into one
+		// struct fails on the first page that has both.
+		Items []json.RawMessage `json:"items"`
+	} `json:"result"`
 }
 
 type dataForSEOItem struct {
@@ -167,30 +180,28 @@ func (p *dataForSEOProvider) Run(ctx context.Context, req Request) (Response, er
 		task.LoadAsyncAIOverview = true
 	}
 
-	// The API takes an array of tasks. One at a time here: batching would
-	// make a single failure ambiguous across several prompts.
-	raw, err := postJSON(ctx, p.client, endpoint, map[string]string{
-		"Authorization": "Basic " + p.auth,
-	}, []dataForSEOTask{task}, "dataforseo")
-	if err != nil {
-		return Response{}, err
-	}
-
-	var parsed dataForSEOEnvelope
-	if err := json.Unmarshal(raw, &parsed); err != nil {
-		return Response{}, fmt.Errorf("dataforseo: decode response: %w", err)
-	}
-	// A 200 with a failure code inside is the normal way this API reports a
-	// problem, so the envelope is checked rather than the HTTP status.
-	if parsed.StatusCode != dataForSEOOK {
-		return Response{}, dataForSEOEnvelopeError(parsed.StatusCode, parsed.StatusMessage)
-	}
-	if len(parsed.Tasks) == 0 {
-		return Response{}, fmt.Errorf("dataforseo: no task in the response")
-	}
-	t := parsed.Tasks[0]
-	if t.StatusCode != dataForSEOOK {
-		return Response{}, dataForSEOEnvelopeError(t.StatusCode, t.StatusMessage)
+	// A temporary fault reported inside a 200 is retried here, a few times
+	// with a growing wait. Only those codes are: a rejected key or an empty
+	// balance fails identically on every attempt, and a non-2xx status has
+	// already had postJSON's own retry.
+	var t dataForSEOTaskResult
+	for attempt := 1; ; attempt++ {
+		got, err := p.fetch(ctx, endpoint, task)
+		if err == nil {
+			t = got
+			break
+		}
+		if !errors.Is(err, errDataForSEOTransient) {
+			return Response{}, err
+		}
+		if attempt == dataForSEOAttempts {
+			return Response{}, fmt.Errorf("%w; gave up after %d tries", err, attempt)
+		}
+		select {
+		case <-ctx.Done():
+			return Response{}, ctx.Err()
+		case <-time.After(time.Duration(attempt) * p.retryDelay):
+		}
 	}
 
 	overview := findAIOverview(t.Result)
@@ -253,6 +264,37 @@ func dataForSEOCitations(item *dataForSEOItem) []Citation {
 	return out
 }
 
+// fetch sends one task and returns it once both the envelope and the task
+// report success.
+func (p *dataForSEOProvider) fetch(ctx context.Context, endpoint string, task dataForSEOTask) (dataForSEOTaskResult, error) {
+	// The API takes an array of tasks. One at a time here: batching would
+	// make a single failure ambiguous across several prompts.
+	raw, err := postJSON(ctx, p.client, endpoint, map[string]string{
+		"Authorization": "Basic " + p.auth,
+	}, []dataForSEOTask{task}, "dataforseo")
+	if err != nil {
+		return dataForSEOTaskResult{}, err
+	}
+
+	var parsed dataForSEOEnvelope
+	if err := json.Unmarshal(raw, &parsed); err != nil {
+		return dataForSEOTaskResult{}, fmt.Errorf("dataforseo: decode response: %w", err)
+	}
+	// A 200 with a failure code inside is the normal way this API reports a
+	// problem, so the envelope is checked rather than the HTTP status.
+	if parsed.StatusCode != dataForSEOOK {
+		return dataForSEOTaskResult{}, dataForSEOEnvelopeError(parsed.StatusCode, parsed.StatusMessage)
+	}
+	if len(parsed.Tasks) == 0 {
+		return dataForSEOTaskResult{}, fmt.Errorf("dataforseo: no task in the response")
+	}
+	t := parsed.Tasks[0]
+	if t.StatusCode != dataForSEOOK {
+		return dataForSEOTaskResult{}, dataForSEOEnvelopeError(t.StatusCode, t.StatusMessage)
+	}
+	return t, nil
+}
+
 // Test proves the credentials with the free account endpoint, so pressing
 // Test in Settings costs nothing.
 func (p *dataForSEOProvider) Test(ctx context.Context) error {
@@ -284,23 +326,46 @@ func (p *dataForSEOProvider) Test(ctx context.Context) error {
 	return nil
 }
 
+// errDataForSEOTransient marks the vendor codes Run retries. It is matched
+// with errors.Is and never shown: the message carries ErrRateLimited.
+var errDataForSEOTransient = errors.New("dataforseo: temporary fault")
+
 // dataForSEOEnvelopeError maps the vendor's own status code, which arrives
 // inside a 200, onto the typed errors the runner reads.
 func dataForSEOEnvelopeError(code int, message string) error {
 	switch code {
-	case 40100, 40101, 40200:
+	case 40100, 40200:
 		return fmt.Errorf("%w: dataforseo (%d %s)", ErrAuth, code, message)
 	case 40202, 40203, 40204:
 		// Out of funds. Retrying will not help and the message says why.
 		return fmt.Errorf("%w: dataforseo (%d %s)", ErrAuth, code, message)
+	case 40101:
+		// "Internal SE Server Error": the search engine failed during the
+		// fetch. It is not about the key: the same account keeps answering, and
+		// a different prompt fails on each run. Reporting it as rejected
+		// credentials sent people to check a key that was fine.
+		return dataForSEOTransientError(fmt.Sprintf("temporary search engine error (%d %s)", code, message))
 	case 40429, 50401:
-		return fmt.Errorf("%w: dataforseo (%d %s)", ErrRateLimited, code, message)
+		return dataForSEOTransientError(fmt.Sprintf("(%d %s)", code, message))
 	default:
 		if code >= 50000 {
-			return fmt.Errorf("%w: dataforseo (%d %s)", ErrRateLimited, code, message)
+			return dataForSEOTransientError(fmt.Sprintf("(%d %s)", code, message))
 		}
 		return fmt.Errorf("dataforseo: %d %s", code, message)
 	}
+}
+
+func dataForSEOTransientError(detail string) error {
+	return &dataForSEOTransient{msg: fmt.Sprintf("%s: dataforseo %s", ErrRateLimited, detail)}
+}
+
+// dataForSEOTransient reads as ErrRateLimited, which is what the stored
+// failure says, and also matches errDataForSEOTransient so Run can retry it.
+type dataForSEOTransient struct{ msg string }
+
+func (e *dataForSEOTransient) Error() string { return e.msg }
+func (e *dataForSEOTransient) Is(target error) bool {
+	return target == ErrRateLimited || target == errDataForSEOTransient
 }
 
 // dataForSEOCountries maps ISO 3166-1 alpha-2 onto DataForSEO location codes,
