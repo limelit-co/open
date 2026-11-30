@@ -133,7 +133,10 @@ var (
 	// and the settings screen shows it against the offending key.
 	ErrAuth = errors.New("provider: credentials rejected")
 
-	// ErrRateLimited is a temporary refusal. The runner backs off.
+	// ErrRateLimited is a temporary refusal or fault. The runner records it
+	// once and does not retry, so a provider that wants a second try makes
+	// it itself (postJSON retries a non-2xx once; DataForSEO retries its
+	// in-body fault codes).
 	ErrRateLimited = errors.New("provider: rate limited")
 
 	// ErrQuota is a vendor account with no credit or quota left. Vendors

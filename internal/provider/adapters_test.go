@@ -13,6 +13,7 @@ import (
 	"os"
 	"slices"
 	"strings"
+	"sync/atomic"
 	"testing"
 )
 
@@ -360,6 +361,7 @@ func newDataForSEOAgainst(t *testing.T, h http.Handler) *dataForSEOProvider {
 	}
 	dp := p.(*dataForSEOProvider)
 	dp.organic, dp.aiMode, dp.userInfo = srv.URL+"/organic", srv.URL+"/ai_mode", srv.URL+"/user"
+	dp.retryDelay = 0
 	return dp
 }
 
@@ -437,6 +439,7 @@ func TestDataForSEOEmptyOverviewBlockIsAlsoNoSurface(t *testing.T) {
 func TestDataForSEOFailureInsideA200(t *testing.T) {
 	for code, want := range map[int]error{
 		40100: ErrAuth,
+		40101: ErrRateLimited,
 		40202: ErrAuth,
 		50401: ErrRateLimited,
 	} {
@@ -449,6 +452,74 @@ func TestDataForSEOFailureInsideA200(t *testing.T) {
 		if !errors.Is(err, want) {
 			t.Errorf("vendor code %d mapped to %v, want %v", code, err, want)
 		}
+	}
+}
+
+// dataForSEOTaskFault is a 200 whose task failed with a vendor code, which
+// is where a 40101 search engine error arrives.
+func dataForSEOTaskFault(code int, message string) string {
+	return fmt.Sprintf(`{"status_code":20000,"status_message":"Ok.","tasks":[{"status_code":%d,"status_message":%q,"result":null}]}`, code, message)
+}
+
+// TestDataForSEORetriesASearchEngineError covers issue 76: a 40101 is a
+// fault in Google's fetch, so the prompt is asked again and answered rather
+// than lost for the run.
+func TestDataForSEORetriesASearchEngineError(t *testing.T) {
+	recorded := against(t, "dataforseo_ai_overview.json")
+	var calls atomic.Int32
+	p := newDataForSEOAgainst(t, http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if calls.Add(1) == 1 {
+			w.Write([]byte(dataForSEOTaskFault(40101, "Internal SE Server Error.")))
+			return
+		}
+		recorded.ServeHTTP(w, r)
+	}))
+	resp, err := p.Run(context.Background(), Request{Engine: AIOverviewEngine, Prompt: "q"})
+	if err != nil {
+		t.Fatalf("Run: %v", err)
+	}
+	if resp.Text == "" {
+		t.Error("the retried answer has no text")
+	}
+	if got := calls.Load(); got != 2 {
+		t.Errorf("requests = %d, want 2", got)
+	}
+}
+
+// TestDataForSEOSearchEngineErrorIsNotRejectedCredentials pins the label: a
+// 40101 that outlasts every retry must not send anyone to check their key.
+func TestDataForSEOSearchEngineErrorIsNotRejectedCredentials(t *testing.T) {
+	var calls atomic.Int32
+	p := newDataForSEOAgainst(t, http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		calls.Add(1)
+		w.Write([]byte(dataForSEOTaskFault(40101, "Internal SE Server Error.")))
+	}))
+	_, err := p.Run(context.Background(), Request{Engine: AIOverviewEngine, Prompt: "q"})
+	if errors.Is(err, ErrAuth) || strings.Contains(fmt.Sprint(err), "credentials") {
+		t.Errorf("err = %v, reads as rejected credentials", err)
+	}
+	if !errors.Is(err, ErrRateLimited) {
+		t.Errorf("err = %v, want ErrRateLimited", err)
+	}
+	if got := calls.Load(); got != dataForSEOAttempts {
+		t.Errorf("requests = %d, want %d", got, dataForSEOAttempts)
+	}
+}
+
+// TestDataForSEODoesNotRetryRejectedCredentials keeps a real auth failure to
+// one request: asking again cannot fix a wrong key.
+func TestDataForSEODoesNotRetryRejectedCredentials(t *testing.T) {
+	var calls atomic.Int32
+	p := newDataForSEOAgainst(t, http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		calls.Add(1)
+		w.Write([]byte(`{"status_code":40100,"status_message":"You are not authorized to access this resource.","tasks":[]}`))
+	}))
+	_, err := p.Run(context.Background(), Request{Engine: AIOverviewEngine, Prompt: "q"})
+	if !errors.Is(err, ErrAuth) {
+		t.Errorf("err = %v, want ErrAuth", err)
+	}
+	if got := calls.Load(); got != 1 {
+		t.Errorf("requests = %d, want 1", got)
 	}
 }
 
