@@ -133,6 +133,13 @@ var catalog = []CatalogEntry{
 		KeyURL:      "https://www.olostep.com/",
 		Note:        "Web data infrastructure, with the chat surfaces parsed.",
 	},
+	{
+		Name: "askcrawl", Label: "AskCrawl", Access: AccessScraped,
+		Engines:     AskCrawlEngines,
+		Credentials: []string{AskCrawlKeyEnv},
+		KeyURL:      "https://www.askcrawl.com/signin/",
+		Note:        "Five consumer surfaces on one key, billed per answer with no plan.",
+	},
 	// The free allowance: no vendor key needed. Both entries take the same
 	// Limelit Cloud key, and Settings shows them as one card.
 	{

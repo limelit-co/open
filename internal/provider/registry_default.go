@@ -96,6 +96,17 @@ func Default() *Registry {
 		},
 	})
 
+	// Five consumer surfaces on one pay-per-answer key.
+	reg.Register(Registration{
+		Name:        "askcrawl",
+		Access:      AccessScraped,
+		Engines:     AskCrawlEngines,
+		Credentials: []string{AskCrawlKeyEnv},
+		New: func(src CredentialSource) (Provider, error) {
+			return NewAskCrawl(src(AskCrawlKeyEnv))
+		},
+	})
+
 	// The free allowance: Limelit Cloud answers with Limelit's keys, inside a
 	// monthly allowance, for a user with no vendor key. Two registrations,
 	// one key, because access is fixed per provider.
