@@ -14,7 +14,7 @@ engine:provider[:model][:online]
 | Part | Meaning | Examples |
 |---|---|---|
 | `engine` | The answer surface being measured. Ids are Limelit Cloud's | `chatgpt`, `claude`, `perplexity`, `gemini`, `ai_overview`, `ai_mode`, `bing_copilot` |
-| `provider` | Who reaches it | `openai`, `anthropic`, `perplexity`, `google`, `openrouter`, `dataforseo`, `searchapi`, `cloro`, `brightdata`, `oxylabs`, `olostep`, `limelit`, `limelitapi` |
+| `provider` | Who reaches it | `openai`, `anthropic`, `perplexity`, `google`, `openrouter`, `dataforseo`, `searchapi`, `askcrawl`, `cloro`, `brightdata`, `oxylabs`, `olostep`, `limelit`, `limelitapi` |
 | `model` | Optional model or Perplexity effort pin. Omitted means the provider's default for that engine | `gpt-5.5`, `fast`, `gemini-2.5-flash` |
 | `online` | Web search on, for providers where it is a switch. Scraped surfaces are always online | |
 
@@ -52,7 +52,7 @@ and existing `perplexity:perplexity:sonar` targets use `fast`.
 | Mode | What it measures | Typical cost shape | Providers |
 |---|---|---|---|
 | `api` | The vendor's model with web search enabled, called directly | Per token | `openai`, `anthropic`, `perplexity`, `google`, `openrouter`, `limelitapi` |
-| `scraped` | The consumer surface a user actually sees, fetched by a third-party scraping service | Per request | `dataforseo`, `searchapi`, `goanyapi`, `cloro`, `brightdata`, `oxylabs`, `olostep`, `limelit` |
+| `scraped` | The consumer surface a user actually sees, fetched by a third-party scraping service | Per request | `dataforseo`, `searchapi`, `goanyapi`, `askcrawl`, `cloro`, `brightdata`, `oxylabs`, `olostep`, `limelit` |
 
 An API answer with web search on and the answer a person sees in the
 consumer product are different surfaces. Limelit treats them as such, and
@@ -158,6 +158,7 @@ Build order. The first group ships before the second is started.
 | `dataforseo` | `ai_overview`, `ai_mode`, `chatgpt`, `gemini`, `perplexity` | SERP endpoints for the two Google surfaces. LLM-scraper endpoints for chatgpt.com and gemini.google.com are a v0.2 candidate. Key: <https://app.dataforseo.com/api-access> |
 | `searchapi` | `ai_overview`, `ai_mode`, `bing_copilot` | Key: <https://www.searchapi.io/> |
 | `goanyapi` | `ai_overview`, `ai_mode` | Pay-as-you-go credits rather than a plan, so a small instance can measure two Google surfaces for about a tenth of a cent per query. An overview that did not render comes back as a success with `feature_available: false`, which this adapter reports as `ErrNoAnswerSurface`. Key: <https://goanyapi.com/pricing> |
+| `askcrawl` | `chatgpt`, `gemini`, `ai_overview`, `ai_mode`, `bing_copilot` | One key for five consumer surfaces, billed per answer with no plan. Each answer is a job: the adapter submits it, waits for it to finish and reads it, so `Calls` stays 1. A country is sent to every surface except Bing Copilot, which has no country option. A results page with no AI answer comes back as `no_answer` and maps to `ErrNoAnswerSurface`; sources the engine found but did not use are left out. Key: <https://www.askcrawl.com/signin/> |
 
 ### Scraped, new adapters to the same interface
 
@@ -242,7 +243,7 @@ Credentials:
 ```
 OPENAI_API_KEY, ANTHROPIC_API_KEY, PERPLEXITY_API_KEY, GOOGLE_API_KEY,
 OPENROUTER_API_KEY, DATAFORSEO_LOGIN, DATAFORSEO_PASSWORD, SEARCHAPI_KEY,
-GOANYAPI_API_KEY, CLORO_API_KEY, BRIGHTDATA_API_TOKEN, OXYLABS_USERNAME, OXYLABS_PASSWORD,
+GOANYAPI_API_KEY, ASKCRAWL_API_KEY, CLORO_API_KEY, BRIGHTDATA_API_TOKEN, OXYLABS_USERNAME, OXYLABS_PASSWORD,
 OLOSTEP_API_KEY, LIMELIT_CLOUD_KEY
 ```
 
