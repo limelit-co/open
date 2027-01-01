@@ -1,0 +1,81 @@
+{
+  "code": "ok",
+  "request_id": "fixture",
+  "data": {
+    "items": [
+      {
+        "id": "00000000-0000-4000-8000-0000000de30a",
+        "job_id": "00000000-0000-4000-8000-0000000de300",
+        "engine": "bing.copilot_search",
+        "prompt": "What is the best CRM software for small businesses?",
+        "sample": {
+          "index": 1,
+          "of": 1
+        },
+        "status": "answered",
+        "failure_reason": null,
+        "search_triggered": true,
+        "text": "The best overall CRM for most small businesses is Zoho CRM, thanks to its strong feature set, affordability, and integrations, but the ideal choice depends on whether you prioritize budget, mobile use, marketing, simplicity, or automation.\n\n⭐ Quick Answer (Top Picks by Need)\nZoho CRM — Best all-around value and features for SMBs Forbes+1\nBigin — Best for very small teams or tight budgets Forbes+1\nOnePageCRM — Best for mobile-first users and on-the-go sales Forbes+1\nAgile CRM — Best free plan for startups Forbes+1\nApptivo — Best for document-heavy or end-to-end workflows (real estate, commerce) Forbes+1\nMonday.com — Best dashboards and easiest onboarding for new teams Forbes+1\nSalesmate — Best for deep contact management and customization Forbes\nLess Annoying CRM — Best simple CRM for solo founders (CRM.org winner) CRM.org\n📌 What “Best” Means for Small Businesses\nSmall businesses typically need:\nEase of use (minimal onboarding)\n\nAffordable pricing\n\nStrong contact & pipeline management\n\nIntegrations with email, calendars, accounting tools\n\nAutomation to reduce admin work\nThe supplied sources emphasize these criteria across all rankings 3.\n\n3 Sources\n\n🥇 Top CRM Options for Small Businesses (Based on Sources)\nZoho CRM — Best Overall ValueZoho CRM earns top ratings for combining task management, automations, 1,000+ integrations, and affordable plans starting at $11–$65/month Forbes.\nForbes also ranks it the best CRM for value with extensive features and mobile apps Forbes.\nBest for: SMBs wanting a full-featured CRM without high costs.\nBigin — Best Budget CRMBuilt by Zoho, Bigin offers plans from free to $21/user/month and includes pipelines, automations, and mobile apps Forbes+1.\nCRM.org lists it as a simple, pipeline-centric CRM for small teams CRM.org.\nBest for: Small teams needing affordability + essential CRM tools.\nOnePageCRM — Best for Mobile UsersRated the best CRM for mobile users, with robust Android/iOS apps, route planning, call logging, and business card scanning Forbes+1.\nBest for: Sales teams who work on the road.\nAgile CRM — Best Free PlanSupports 10 users, 1,000 contacts, 5,000 branded emails, and essential CRM tools at no cost Forbes+1.\nBest for: Startups needing a powerful free CRM.\nApptivo — Best for Document Management & End-to-End WorkflowsStrong document management, e-signatures, quotes, invoices, and full sales-to-delivery workflows Forbes+1.\nBest for: Real estate, commerce, or service businesses with heavy paperwork.\nMonday.com — Best Dashboards & Ease of UseHighly visual dashboards, templates, and simple onboarding; plans from $15–$33/user/month Forbes+1.\nBest for: Teams new to CRM software.\nSalesmate — Best Contact Management & CustomizationUnlimited contacts, deep contact profiles, AI tools, and customizable layouts Forbes.\nBest for: Businesses with complex contact workflows.\nLess Annoying CRM — Best Simple CRM (CRM.org Winner)CRM.org’s top pick for small businesses: minimal, fast setup, one plan at $15/user/month CRM.org.\nBest for: Solo founders or teams wanting simplicity over features.\n📊 Comparison Table (Top Options by Priority)\nPriority\nBest CRM\nWhy\nOverall value\nZoho CRM\nFull features, automations, integrations 2\nTight budget\nBigin\nFree plan + low-cost tiers 2\nFree plan\nAgile CRM\n10 users + strong free tools 2\nMobile-first\nOnePageCRM\nBest mobile apps & route planning 2\nDocument-heavy workflows\nApptivo\nDMS + quotes + invoices 2\nEase of onboarding\nMonday.com\nTemplates + dashboards 2\nSimple CRM\nLess Annoying CRM\nMinimal, fast setup 1\nDeep contact management\nSalesmate\nUnlimited contacts + rich profiles 1\n+ 3 more rows✅ What You Should Consider Next\nTo narrow this down, the key question is:\nDo you prioritize affordability, ease of use, or advanced features?\nIf you tell me your top 2 priorities (e.g., “budget + automation” or “mobile + contact management”), I can recommend the single best CRM for your specific business.",
+        "markdown": "The best overall CRM for most small businesses is Zoho CRM, thanks to its strong feature set, affordability, and integrations, but the ideal choice depends on whether you prioritize budget, mobile use, marketing, simplicity, or automation.\n\n⭐ Quick Answer (Top Picks by Need)\nZoho CRM — Best all-around value and features for SMBs Forbes+1\nBigin — Best for very small teams or tight budgets Forbes+1\nOnePageCRM — Best for mobile-first users and on-the-go sales Forbes+1\nAgile CRM — Best free plan for startups Forbes+1\nApptivo — Best for document-heavy or end-to-end workflows (real estate, commerce) Forbes+1\nMonday.com — Best dashboards and easiest onboarding for new teams Forbes+1\nSalesmate — Best for deep contact management and customization Forbes\nLess Annoying CRM — Best simple CRM for solo founders (CRM.org winner) CRM.org\n📌 What “Best” Means for Small Businesses\nSmall businesses typically need:\nEase of use (minimal onboarding)\n\nAffordable pricing\n\nStrong contact & pipeline management\n\nIntegrations with email, calendars, accounting tools\n\nAutomation to reduce admin work\nThe supplied sources emphasize these criteria across all rankings 3.\n\n3 Sources\n\n🥇 Top CRM Options for Small Businesses (Based on Sources)\nZoho CRM — Best Overall ValueZoho CRM earns top ratings for combining task management, automations, 1,000+ integrations, and affordable plans starting at $11–$65/month Forbes.\nForbes also ranks it the best CRM for value with extensive features and mobile apps Forbes.\nBest for: SMBs wanting a full-featured CRM without high costs.\nBigin — Best Budget CRMBuilt by Zoho, Bigin offers plans from free to $21/user/month and includes pipelines, automations, and mobile apps Forbes+1.\nCRM.org lists it as a simple, pipeline-centric CRM for small teams CRM.org.\nBest for: Small teams needing affordability + essential CRM tools.\nOnePageCRM — Best for Mobile UsersRated the best CRM for mobile users, with robust Android/iOS apps, route planning, call logging, and business card scanning Forbes+1.\nBest for: Sales teams who work on the road.\nAgile CRM — Best Free PlanSupports 10 users, 1,000 contacts, 5,000 branded emails, and essential CRM tools at no cost Forbes+1.\nBest for: Startups needing a powerful free CRM.\nApptivo — Best for Document Management & End-to-End WorkflowsStrong document management, e-signatures, quotes, invoices, and full sales-to-delivery workflows Forbes+1.\nBest for: Real estate, commerce, or service businesses with heavy paperwork.\nMonday.com — Best Dashboards & Ease of UseHighly visual dashboards, templates, and simple onboarding; plans from $15–$33/user/month Forbes+1.\nBest for: Teams new to CRM software.\nSalesmate — Best Contact Management & CustomizationUnlimited contacts, deep contact profiles, AI tools, and customizable layouts Forbes.\nBest for: Businesses with complex contact workflows.\nLess Annoying CRM — Best Simple CRM (CRM.org Winner)CRM.org’s top pick for small businesses: minimal, fast setup, one plan at $15/user/month CRM.org.\nBest for: Solo founders or teams wanting simplicity over features.\n📊 Comparison Table (Top Options by Priority)\nPriority\nBest CRM\nWhy\nOverall value\nZoho CRM\nFull features, automations, integrations 2\nTight budget\nBigin\nFree plan + low-cost tiers 2\nFree plan\nAgile CRM\n10 users + strong free tools 2\nMobile-first\nOnePageCRM\nBest mobile apps & route planning 2\nDocument-heavy workflows\nApptivo\nDMS + quotes + invoices 2\nEase of onboarding\nMonday.com\nTemplates + dashboards 2\nSimple CRM\nLess Annoying CRM\nMinimal, fast setup 1\nDeep contact management\nSalesmate\nUnlimited contacts + rich profiles 1\n+ 3 more rows✅ What You Should Consider Next\nTo narrow this down, the key question is:\nDo you prioritize affordability, ease of use, or advanced features?\nIf you tell me your top 2 priorities (e.g., “budget + automation” or “mobile + contact management”), I can recommend the single best CRM for your specific business.",
+        "model": null,
+        "citations": [
+          {
+            "position": 1,
+            "url": "https://www.saasworthy.com/blog/best-crm-software-for-small-business",
+            "domain": "saasworthy.com",
+            "title": "10 Best CRM Software for Small Businesses in 2026 - SaaSworthy",
+            "cited": null
+          },
+          {
+            "position": 2,
+            "url": "https://www.forbes.com/advisor/business/software/best-crm-small-business/",
+            "domain": "forbes.com",
+            "title": "10 Best Small Business CRM Software Of 2026 - Forbes",
+            "cited": null
+          },
+          {
+            "position": 3,
+            "url": "https://crm.org/crmland/best-crm-for-small-business",
+            "domain": "crm.org",
+            "title": "10 Best CRM Software for Small Business in 2026 - CRM.org",
+            "cited": null
+          },
+          {
+            "position": 4,
+            "url": "https://zapier.com/blog/best-crms-for-small-business/",
+            "domain": "zapier.com",
+            "title": "The 11 best CRMs for small business in 2026 - Zapier",
+            "cited": null
+          },
+          {
+            "position": 5,
+            "url": "https://www.capterra.com/customer-relationship-management-software/s/small-businesses/",
+            "domain": "capterra.com",
+            "title": "10 Best CRM Software for Small Businesses 2026 | Capterra",
+            "cited": null
+          },
+          {
+            "position": 6,
+            "url": "https://www.softr.io/blog/best-crm-software-for-small-business",
+            "domain": "softr.io",
+            "title": "8 best CRM software for small businesses in 2026",
+            "cited": null
+          },
+          {
+            "position": 7,
+            "url": "https://www.softwareadvice.com/category/489-small-business-crm/",
+            "domain": "softwareadvice.com",
+            "title": "Best Small Business CRM Software - 2026 Reviews & Pricing",
+            "cited": null
+          }
+        ],
+        "search_queries": null
+      }
+    ]
+  },
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "returned": 1
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "code": "ok",
+  "request_id": "fixture",
+  "data": {
+    "items": [
+      {
+        "id": "00000000-0000-4000-8000-0000000de308",
+        "job_id": "00000000-0000-4000-8000-0000000de300",
+        "engine": "google.ai_overview",
+        "prompt": "What is the best CRM software for small businesses?",
+        "sample": {
+          "index": 1,
+          "of": 1
+        },
+        "status": "answered",
+        "failure_reason": null,
+        "search_triggered": true,
+        "text": "The \"best\" CRM for a small business depends on your budget, team size, and sales workflow, with top contenders including [Highlight start] **Zoho CRM**, **Bigin by Zoho**, **HubSpot**, **Pipedrive**, **monday CRM**, and **Less Annoying CRM** [Highlight end].\n\n## Top Small Business CRMs by Use Case\n\n- **Best All-Around & Value: Zoho CRM** offers strong task management, customization, and a broad app ecosystem, with a free tier and paid plans around $20/user/month.\n\n- **Best Budget / Pipeline Basics: Bigin** (by Zoho) focuses on simple deal pipelines and quick setup for small teams, with a free plan or paid plans around $9–$10/user/month.\n\n- **Best Ease of Use: Less Annoying CRM** scores high on G2 for straightforward contact and task management without complex menus.\n\n- **Best for Growing Teams & Marketing: HubSpot** provides an intuitive interface, free starting tools, and built-in marketing and AI features, though costs rise as you scale.\n\n- **Best for Visual Sales Pipelines: Pipedrive** and **monday CRM** are strong choices if your team wants visual deal tracking and customizable dashboards.\n\nFor a side-by-side look at low-cost options, pricing, and ideal use cases, see the U.S. Chamber of Commerce guide to affordable CRM software.\n\nSmall business users often weigh simplicity and predictable pricing against deep features and scalability, noting that rigid or pricey platforms can slow down smaller teams.\n\n“This said, there's no one best and inexpensive CRM for small business because different businesses have different needs.”\n\nReddit · r/CRM · 2 years ago\n\n“Pipedrive and Hubspot are also great options, Hubspot will get pricey down the road though.”\n\nReddit · r/CRM · 2 years ago\n\n“I've been juggling multiple clients but most CRMs either cost a ton or a trash interface.”\n\nReddit · r/CRM · 2 years ago\n\nFor more community discussion on affordable setups, check out this Reddit thread on inexpensive CRMs.",
+        "markdown": "The \"best\" CRM for a small business depends on your budget, team size, and sales workflow, with top contenders including [Highlight start] **Zoho CRM**, **Bigin by Zoho**, **HubSpot**, **Pipedrive**, **monday CRM**, and **Less Annoying CRM** [Highlight end].\n\n## Top Small Business CRMs by Use Case\n\n- **Best All-Around & Value: Zoho CRM** offers strong task management, customization, and a broad app ecosystem, with a free tier and paid plans around $20/user/month.\n\n- **Best Budget / Pipeline Basics: Bigin** (by Zoho) focuses on simple deal pipelines and quick setup for small teams, with a free plan or paid plans around $9–$10/user/month.\n\n- **Best Ease of Use: Less Annoying CRM** scores high on G2 for straightforward contact and task management without complex menus.\n\n- **Best for Growing Teams & Marketing: HubSpot** provides an intuitive interface, free starting tools, and built-in marketing and AI features, though costs rise as you scale.\n\n- **Best for Visual Sales Pipelines: Pipedrive** and **monday CRM** are strong choices if your team wants visual deal tracking and customizable dashboards.\n\nFor a side-by-side look at low-cost options, pricing, and ideal use cases, see the U.S. Chamber of Commerce guide to affordable CRM software.\n\nSmall business users often weigh simplicity and predictable pricing against deep features and scalability, noting that rigid or pricey platforms can slow down smaller teams.\n\n“This said, there's no one best and inexpensive CRM for small business because different businesses have different needs.”\n\nReddit · r/CRM · 2 years ago\n\n“Pipedrive and Hubspot are also great options, Hubspot will get pricey down the road though.”\n\nReddit · r/CRM · 2 years ago\n\n“I've been juggling multiple clients but most CRMs either cost a ton or a trash interface.”\n\nReddit · r/CRM · 2 years ago\n\nFor more community discussion on affordable setups, check out this Reddit thread on inexpensive CRMs.",
+        "model": null,
+        "citations": [
+          {
+            "position": 1,
+            "url": "https://www.reddit.com/r/CRM/comments/1e5141p/best_and_inexpensive_crm_for_small_business",
+            "domain": "reddit.com",
+            "title": null,
+            "cited": null
+          },
+          {
+            "position": 2,
+            "url": "https://www.uschamber.com/co/start/strategy/low-cost-crm-tools",
+            "domain": "uschamber.com",
+            "title": null,
+            "cited": null
+          },
+          {
+            "position": 3,
+            "url": "https://www.zoho.com/crm/small-business-crm-software",
+            "domain": "zoho.com",
+            "title": null,
+            "cited": null
+          },
+          {
+            "position": 4,
+            "url": "https://www.g2.com/categories/crm/small-business",
+            "domain": "g2.com",
+            "title": null,
+            "cited": null
+          },
+          {
+            "position": 5,
+            "url": "https://www.forbes.com/advisor/business/software/best-crm-small-business",
+            "domain": "forbes.com",
+            "title": null,
+            "cited": null
+          },
+          {
+            "position": 6,
+            "url": "https://www.youtube.com/watch?v=GCMdLB82FXg",
+            "domain": "youtube.com",
+            "title": null,
+            "cited": null
+          }
+        ],
+        "search_queries": null
+      }
+    ]
+  },
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "returned": 1
+  }
+}

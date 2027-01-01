@@ -1,0 +1,116 @@
+{
+  "code": "ok",
+  "request_id": "fixture",
+  "data": {
+    "items": [
+      {
+        "id": "00000000-0000-4000-8000-0000000de309",
+        "job_id": "00000000-0000-4000-8000-0000000de300",
+        "engine": "google.ai_mode",
+        "prompt": "Which running shoes are best for flat feet?",
+        "sample": {
+          "index": 1,
+          "of": 1
+        },
+        "status": "answered",
+        "failure_reason": null,
+        "search_triggered": true,
+        "text": "[Highlight start] The best running shoes for flat feet are stability trainers that use wide bases and gentle sidewalls to prevent excessive inward rolling (overpronation) without digging into low arches [Highlight end].\n\nTop-performing models stand out for their cushioning, weight, and support geometry:\n\nTop Stability Running Shoes for Flat Feet\n\nASICS Men's Gel-Kayano 32\n\n- Best for: Maximum cushioning and long-distance support\n- Support system: 4D Guidance System adapts to your stride rather than using a rigid arch block\n- Specs: 8mm heel-to-toe drop with FF Blast Plus Eco foam and rearfoot PureGEL\n- Trade-off: Heavier build (10.5 oz) suited better for steady daily miles than speedwork\n\nBrooks Men's Adrenaline GTS 24\n\n- Best for: Everyday versatility and a traditional, familiar running feel\n- Support system: GuideRails act like bumpers along the sides of the heel to keep excess movement in check\n- Specs: High 12mm drop with firm, responsive DNA Loft v3 foam\n- Trade-off: Snugger toe box; wide-footed runners often size up or choose a wide (2E/4E) width\n\nHoka Men's Arahi 7\n\n- Best for: Lightweight daily training without bulky stability hardware\n- Support system: Firmer J-Frame foam wraps the heel and inner edge to cradle the foot\n- Specs: Low 5mm drop with a wide, inherently stable base and subtle rocker geometry\n- Trade-off: Firmer, less bouncy ride compared to plush neutral Hoka models\n\nSaucony Men's Guide 17\n\n- Best for: Broad-base stability and a smooth, balanced transition\n- Support system: Center Path Technology uses higher sidewalls and an asymmetric profile to center the foot\n- Specs: 6mm drop with protective PWRRUN cushioning and a roomy forefoot\n- Trade-off: Bulkier visual footprint, though lightweight on foot (9.4 oz)\n\nSide-by-Side Comparison\n\n| ASICS Gel-Kayano 32\n\n| Brooks Adrenaline GTS 24\n\n| Hoka Arahi 7\n\n| Saucony Guide 17\n\n|\n|---|---|---|---|\n| Support Style Adaptive 4D foam pod | Support Style Sidewall GuideRails | Support Style Firmer J-Frame border | Support Style Wide base & high sidewalls |\n| Cushion Feel Plush & protective | Cushion Feel Firm & responsive | Cushion Feel Balanced & firm | Cushion Feel Soft & protective |\n| Heel-to-Toe Drop 8 mm | Heel-to-Toe Drop 12 mm | Heel-to-Toe Drop 5 mm | Heel-to-Toe Drop 6 mm |\n| Primary Use Long runs & recovery | Primary Use Daily mileage & walking | Primary Use Light daily training | Primary Use Daily mileage & long runs |\n\nWhat to Look For When Buying\n\n- Modern geometry over hard posts. Traditional stability shoes used hard plastic blocks under the arch that often cause blisters or pain on completely flat feet. Look for wide platforms, raised sidewalls, and dual-density foams instead.\n- A secure midfoot and wider base. Flat feet often splay wider upon impact. Models available in 2E (Wide) or 4E (Extra Wide) widths prevent the arch from spilling over the inner edge of the sole.\n- Note on neutral shoes. Having flat feet does not automatically require a stability shoe. If your ankles do not roll inward excessively and you run pain-free, a wide-base neutral trainer can work just as well.\n\nIf you'd like me to narrow this down to one specific model, let me know:\n\n- Your weekly mileage and typical run distance\n- Whether you need wide sizes (2E or 4E)\n- Your men's or women's sizing preference",
+        "markdown": null,
+        "model": null,
+        "citations": [
+          {
+            "position": 1,
+            "url": "https://runrepeat.com/guides/best-flat-feet-running-shoes",
+            "domain": "runrepeat.com",
+            "title": "7 Best Running Shoes For Flat Feet in 2026 | RunRepeat",
+            "cited": true
+          },
+          {
+            "position": 2,
+            "url": "https://www.jdsports.com/sole-source/guides/running-shoes-for-flat-feet",
+            "domain": "jdsports.com",
+            "title": "Best Running Shoes for Flat Feet in 2026: Top Stability Pick",
+            "cited": true
+          },
+          {
+            "position": 3,
+            "url": "https://www.hoka.com/en/us/womens-everyday-running-shoes/arahi-7/1147851.html",
+            "domain": "hoka.com",
+            "title": "HOKA ONE ONE® Arahi 7 for Women",
+            "cited": true
+          },
+          {
+            "position": 4,
+            "url": "https://www.youtube.com/watch?v=o6Q_56qBWz4&t=73",
+            "domain": "youtube.com",
+            "title": "ASICS Gel-Kayano 32 Review: I now see why it's such a popular stability ...",
+            "cited": true
+          },
+          {
+            "position": 5,
+            "url": "https://www.nordstromrack.com/s/asics-gel-kayano-32-running-shoe-men/8159095",
+            "domain": "nordstromrack.com",
+            "title": "ASICS® GEL-KAYANO® 32 Running Shoe (Men) | Nordstromrack",
+            "cited": true
+          },
+          {
+            "position": 6,
+            "url": "https://www.youtube.com/watch?v=fX-RIVzyQ9U&t=721",
+            "domain": "youtube.com",
+            "title": "Brooks Adrenaline GTS 24 Review",
+            "cited": true
+          },
+          {
+            "position": 7,
+            "url": "https://stores.brooksrunning.com/product/2091325/brooks-running-mens-adrenaline-gts-24",
+            "domain": "stores.brooksrunning.com",
+            "title": "Men's Adrenaline GTS 24",
+            "cited": true
+          },
+          {
+            "position": 8,
+            "url": "https://runrepeat.com/hoka-arahi-7",
+            "domain": "runrepeat.com",
+            "title": "Cut in half: HOKA Arahi 7 Review",
+            "cited": true
+          },
+          {
+            "position": 9,
+            "url": "https://runnersathleticcompany.com/product/2867528/saucony/mens-guide-17",
+            "domain": "runnersathleticcompany.com",
+            "title": "SAUCONY MEN'S GUIDE 17 | Runners Athletic Company",
+            "cited": true
+          },
+          {
+            "position": 10,
+            "url": "https://www.runningshoesguru.com/reviews/road/saucony-guide-17-review/",
+            "domain": "runningshoesguru.com",
+            "title": "Saucony Guide 17 Review | Running Shoes Guru",
+            "cited": true
+          },
+          {
+            "position": 11,
+            "url": "https://www.reddit.com/r/AskRunningShoeGeeks/comments/1uzk9m4/running_shoe_recommendations_for_flat_feet/",
+            "domain": "reddit.com",
+            "title": "Running Shoe recommendations for Flat Feet. : r/AskRunningShoeGeeks",
+            "cited": true
+          },
+          {
+            "position": 12,
+            "url": "https://runtothefinish.com/flat-feet-running-shoes/",
+            "domain": "runtothefinish.com",
+            "title": "7 Best Flat Feet Running Shoes + Runners' Buying Guide 2026",
+            "cited": true
+          }
+        ],
+        "search_queries": null
+      }
+    ]
+  },
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "returned": 1
+  }
+}
