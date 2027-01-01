@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"net/url"
 	"strings"
 	"time"
 )
@@ -167,9 +168,13 @@ func (p *perplexityProvider) Test(ctx context.Context) error {
 }
 
 func (p *perplexityProvider) request(ctx context.Context, body perplexityRequest) (perplexityResponse, error) {
-	raw, err := postJSONWithStatusError(ctx, p.client, p.endpoint, map[string]string{
+	headers := map[string]string{
 		"Authorization": "Bearer " + p.apiKey,
-	}, body, "perplexity", p.statusError)
+	}
+	if u, err := url.Parse(p.endpoint); err == nil && strings.EqualFold(u.Hostname(), "api.perplexity.ai") {
+		headers["X-Pplx-Integration"] = "limelit-open"
+	}
+	raw, err := postJSONWithStatusError(ctx, p.client, p.endpoint, headers, body, "perplexity", p.statusError)
 	if err != nil {
 		return perplexityResponse{}, err
 	}
